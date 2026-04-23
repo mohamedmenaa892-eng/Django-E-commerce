@@ -1,0 +1,143 @@
+{% extends "base/navbar.html" %}
+
+{% load static %}
+
+{% block title %}
+Cart
+{% endblock %}
+
+{% block scripts %} <script src="{% static 'cart/no_reload.js' %}"></script> {% endblock %}
+
+{% block content %}
+
+
+<div class="container mt-5">
+
+<h3 class="fw-bold mb-4">🛒 Your Cart</h3>
+
+{% if cartitem %}
+
+<div class="table-responsive">
+
+<table class="table align-middle">
+
+<thead class="table-light">
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Remove</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for item in cartitem %}
+
+<tr id="row-{{item.id}}">
+
+<!-- Product -->
+
+<td class="fw-semibold">
+{{ item.product.name }}
+</td>
+
+<!-- Price -->
+
+<td id="cartitem_price-{{item.id}}">
+$ {{ item.total_price }}
+</td>
+
+<!-- Quantity -->
+
+<td>
+
+<div class="d-flex align-items-center gap-2">
+
+<!-- Decrease -->
+
+<button class="btn btn-outline-dark btn-sm " 
+    data-id="{{item.id}}" 
+    data-action="decrease"
+    data-url="{% url 'decrease_item' item.id %}">
+    -
+</button>
+
+<!-- Quantity -->
+
+<span class="fw-bold  quantity"  id="qnt-{{item.id}}">
+{{ item.quantity }}
+</span>
+
+<!-- Increase -->
+
+
+<button class="btn btn-outline-dark btn-sm " 
+    data-id="{{ item.id }}" 
+    data-action="increase"
+    data-url="{% url 'increase_item' item.id %}">
+    +
+</button>
+
+</div>
+
+</td>
+
+<!-- Remove -->
+
+<td>
+
+
+
+<button class="btn btn-danger btn-sm"
+    data-id="{{item.id}}"
+    data-action="remove"
+    data-url="{% url 'remove_cartitem' item.id %}">
+    <i class="bi bi-trash"></i>
+</button>
+
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- TOTAL + CHECKOUT -->
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+
+<br>
+<h5>Total Price:</h5>
+<h4 class="fw-bold" id="cart_price">
+    {{ cart.total_price }} 
+</h4>
+
+<a href="{% url 'chekout' %}" class="btn btn-dark px-4">shekout</a>
+
+</div>
+
+{% else %}
+
+<div class="text-center mt-5">
+
+<h5 class="text-muted">Your cart is empty 🛒</h5>
+
+<a href="{% url 'home' %}" class="btn btn-dark mt-3">
+Go Shopping
+</a>
+
+</div>
+
+{% endif %}
+
+
+</div>
+
+{% endblock %}
